@@ -15,13 +15,15 @@ Open these pages:
 
 The investigator page and report engine run in the Docker container `code-redd-investigator`. The page shows the Docker image/container identity, the kind node layout, the alert path, and a downloadable JSON report with the live Chaos Mesh target pod, raw webhook labels, timestamps, evidence ID/hash, and verified-versus-correlated claims.
 
+The **Presenter guide** at the top gives the next action and a sentence to say. The four demo buttons start disabled; they unlock only when the expected live alert arrives and each can be recorded once per injection. The guide marks the run complete when `reset.ps1` reports recovery.
+
 ## Recording sequence
 
 1. Show the healthy storefront and the Demo Investigator page.
 2. In a second PowerShell window, run `python .\scripts\inject.py S14`.
 3. Wait for the live `HighSpanErrorRate` alert for checkout to appear on the investigator page.
 4. Show that the report identifies the faulting namespace, workload and pod from the injection script, then open the raw Alertmanager payload and point out the evidence hash.
-5. Click **Show blind-spot escalation**, **Show handled 429**, and **Block unsafe action**. Each is visibly marked simulated.
+5. Click **Blind-spot escalation**, **Handled 429 retry**, **Block unsafe action**, and **Approve demo action**. Each is visibly marked simulated and can only be recorded once for this injection.
 6. Run `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\reset.ps1` and show the workloads returning to Ready.
 
 For a CPU-focused take, use `B03`; the expected alert is `ContainerCpuHigh` for payment. Keep `S06` and `S07` out of the recording until their checkout-to-payment network effects produce a repeatable alert on this machine.
