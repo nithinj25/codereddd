@@ -1,0 +1,99 @@
+prometheus:
+  serverFiles:
+    alerting_rules.yml:
+      groups:
+        - name: code-redd-traces
+          interval: 15s
+          rules:
+            - alert: HighSpanErrorRate
+              expr: |
+                (
+                  sum by (service_name) (
+                    rate(traces_span_metrics_calls_total{span_kind="SPAN_KIND_SERVER",status_code="STATUS_CODE_ERROR",service_name=~"checkout|payment"}[1m])
+                  )
+                  /
+                  clamp_min(
+                    sum by (service_name) (
+                      rate(traces_span_metrics_calls_total{span_kind="SPAN_KIND_SERVER",service_name=~"checkout|payment"}[1m])
+                    ),
+                    0.001
+                  )
+                ) > 0.05
+              for: 15s
+              labels:
+                severity: warning
+                signal: traces
+              annotations:
+                summary: "Server error rate is high for {{ $labels.service_name }}"
+                description: "Server span errors exceed 5% for 15 seconds (current={{ $value }})."
+
+            - alert: HighSpanP95Latency
+              expr: |
+                histogram_quantile(
+                  0.95,
+                  sum by (le, service_name) (
+                    rate(traces_span_metrics_duration_milliseconds_bucket{span_kind="SPAN_KIND_SERVER",service_name=~"checkout|payment"}[1m])
+                  )
+                ) > 3000
+              for: 30s
+              labels:
+                severity: warning
+                signal: traces
+              annotations:
+                summary: "p95 span latency is high for {{ $labels.service_name }}"
+                description: "Checkout/payment server span p95 exceeds 3000 ms for 30 seconds (current={{ $value }} ms)."
+
+            - alert: DeploymentReplicasUnavailable
+              expr: |
+                kube_deployment_spec_replicas{namespace="default",deployment!="prometheus"}
+                > on (namespace, deployment)
+                kube_deployment_status_replicas_available{namespace="default",deployment!="prometheus"}
+              for: 1m
+              labels:
+                severity: warning
+                signal: kubernetes
+              annotations:
+                summary: "Deployment {{ $labels.deployment }} has unavailable replicas"
+                description: "Available replicas are below the desired count in namespace {{ $labels.namespace }}."
+
+            - alert: PodCrashLooping
+              expr: |
+                kube_pod_container_status_waiting_reason{namespace="default",reason="CrashLoopBackOff"} == 1
+              for: 15s
+              labels:
+                severity: warning
+                signal: kubernetes
+              annotations:
+                summary: "Container {{ $labels.container }} is crash looping"
+                description: "Pod {{ $labels.pod }} in namespace {{ $labels.namespace }} is in CrashLoopBackOff."
+
+            - alert: ContainerCpuHigh
+              expr: |
+                sum by (namespace, pod, container) (
+                    rate(container_cpu_usage_seconds_total{namespace="default",container!="",container!="POD",image!=""}[1m])
+                ) > 0.7
+              for: 15s
+              labels:
+                severity: warning
+                signal: cadvisor
+              annotations:
+                summary: "Container {{ $labels.container }} is using high CPU"
+                description: "Container CPU usage exceeds 0.7 cores for 15 seconds in pod {{ $labels.pod }}."
+
+            - alert: ContainerMemoryNearLimit
+              expr: |
+                (
+                  sum by (namespace, pod, container) (
+                    container_memory_working_set_bytes{namespace="default",container!="",container!="POD",image!=""}
+                  )
+                  /
+                  on (namespace, pod, container)
+                  kube_pod_container_resource_limits{namespace="default",resource="memory",unit="byte"}
+                ) > 0.99
+              for: 15s
+              labels:
+                severity: warning
+                signal: cadvisor
+              annotations:
+                summary: "Container {{ $labels.container }} is near its memory limit"
+                description: "Container working set exceeds 99% of its memory limit for 15 seconds in pod {{ $labels.pod }}."

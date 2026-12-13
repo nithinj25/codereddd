@@ -1,0 +1,44 @@
+apiVersion: chaos-mesh.org/v1alpha1
+kind: StressChaos
+metadata:
+  name: code-redd-b03-cpu-stress
+  namespace: chaos-mesh
+  labels:
+    app.kubernetes.io/part-of: code-redd
+    code-redd/scenario: B03
+spec:
+  mode: one
+  duration: 5m
+  selector:
+    namespaces:
+      - default
+    labelSelectors:
+      app.kubernetes.io/component: payment
+  containerNames:
+    - payment
+  stressors:
+    cpu:
+      workers: 2
+      load: 100
+---
+apiVersion: chaos-mesh.org/v1alpha1
+kind: TimeChaos
+metadata:
+  name: code-redd-b03-payment-clock-offset
+  namespace: chaos-mesh
+  labels:
+    app.kubernetes.io/part-of: code-redd
+    code-redd/scenario: B03
+spec:
+  mode: one
+  duration: 5m
+  selector:
+    namespaces:
+      - default
+    labelSelectors:
+      app.kubernetes.io/component: payment
+  containerNames:
+    - payment
+  timeOffset: 2m
+  clockIds:
+    - CLOCK_REALTIME

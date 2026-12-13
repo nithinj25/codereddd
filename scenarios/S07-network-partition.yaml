@@ -1,0 +1,25 @@
+apiVersion: chaos-mesh.org/v1alpha1
+kind: NetworkChaos
+metadata:
+  name: code-redd-s07-network-partition
+  namespace: chaos-mesh
+  labels:
+    app.kubernetes.io/part-of: code-redd
+    code-redd/scenario: S07
+spec:
+  action: partition
+  mode: all
+  duration: 5m
+  selector:
+    namespaces:
+      - default
+    labelSelectors:
+      app.kubernetes.io/component: checkout
+  direction: to
+  target:
+    mode: all
+    selector:
+      namespaces:
+        - default
+      labelSelectors:
+        app.kubernetes.io/component: payment

@@ -1,0 +1,17 @@
+images:
+  registry: cr.chaos-mesh.dev
+  tag: v2.8.9
+
+controllerManager:
+  replicaCount: 1
+
+chaosDaemon:
+  runtime: containerd
+  socketPath: /run/containerd/containerd.sock
+
+dashboard:
+  persistentVolume:
+    enabled: false
+
+dnsServer:
+  create: false

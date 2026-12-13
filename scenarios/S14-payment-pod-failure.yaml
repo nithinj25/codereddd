@@ -1,0 +1,17 @@
+apiVersion: chaos-mesh.org/v1alpha1
+kind: PodChaos
+metadata:
+  name: code-redd-s14-payment-pod-failure
+  namespace: chaos-mesh
+  labels:
+    app.kubernetes.io/part-of: code-redd
+    code-redd/scenario: S14
+spec:
+  action: pod-failure
+  mode: one
+  duration: 5m
+  selector:
+    namespaces:
+      - default
+    labelSelectors:
+      app.kubernetes.io/component: payment

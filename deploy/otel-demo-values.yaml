@@ -1,0 +1,76 @@
+# OpenTelemetry Demo chart version: 0.42.6 (app version 3.1.0).
+components:
+  agent:
+    enabled: false
+  chatbot:
+    enabled: false
+  mcp:
+    enabled: false
+  frontend-proxy:
+    service:
+      type: NodePort
+      nodePort: 30080
+
+prometheus:
+  server:
+    global:
+      scrape_interval: 15s
+      evaluation_interval: 15s
+  kube-state-metrics:
+    enabled: true
+    prometheusScrape: true
+  scrapeConfigs:
+    kubernetes-nodes-cadvisor:
+      enabled: true
+  alertmanager:
+    enabled: true
+    persistence:
+      enabled: false
+    config:
+      global:
+        resolve_timeout: 1m
+      route:
+        receiver: alert-stub
+        group_by: [alertname, namespace, service_name]
+        group_wait: 1s
+        group_interval: 5s
+        repeat_interval: 30s
+      receivers:
+        - name: alert-stub
+          webhook_configs:
+            - url: http://host.docker.internal:9000/alerts
+              send_resolved: true
+
+opentelemetry-collector:
+  config:
+    connectors:
+      span_metrics:
+        metrics_flush_interval: 10s
+        histogram:
+          unit: ms
+          explicit:
+            buckets: [25ms, 50ms, 100ms, 250ms, 500ms, 1s, 2.5s, 5s, 10s]
+    processors:
+      k8s_attributes:
+        extract:
+          metadata:
+            - k8s.namespace.name
+            - k8s.pod.name
+            - k8s.pod.uid
+            - k8s.pod.start_time
+            - k8s.deployment.name
+            - k8s.node.name
+      filter/blindspot: {}
+    service:
+      pipelines:
+        traces:
+          processors:
+            - k8s_attributes
+            - memory_limiter
+            - resource_detection
+            - resource
+            - transform/sanitize_spans
+            - gen_ai_normalizer
+            - transform/redact_sensitive_data
+            - redaction
+            - filter/blindspot
