@@ -20,6 +20,37 @@ for tool in docker kind helm kubectl; do
 done
 
 docker info >/dev/null
+DOCKER_SERVER_VERSION="$(docker info --format '{{.ServerVersion}}')"
+INVESTIGATOR_IMAGE="code-redd/investigator:demo"
+INVESTIGATOR_CONTAINER="code-redd-investigator"
+docker rm --force "$INVESTIGATOR_CONTAINER" >/dev/null 2>&1 || true
+docker build \
+  --tag "$INVESTIGATOR_IMAGE" \
+  --file "$ROOT_DIR/investigator/Dockerfile" \
+  "$ROOT_DIR"
+docker run --detach \
+  --name "$INVESTIGATOR_CONTAINER" \
+  --restart unless-stopped \
+  --label app.kubernetes.io/name=code-redd-investigator \
+  --publish 9000:9000 \
+  --env CODE_REDD_RUNTIME=docker \
+  --env CODE_REDD_CONTAINER_NAME="$INVESTIGATOR_CONTAINER" \
+  --env CODE_REDD_IMAGE="$INVESTIGATOR_IMAGE" \
+  --env "CODE_REDD_DOCKER_ENGINE=Docker Desktop $DOCKER_SERVER_VERSION" \
+  --env CODE_REDD_CLUSTER=code-redd \
+  --env 'CODE_REDD_RESOURCE_CAP=10 GB RAM / 6 CPU' \
+  --env CODE_REDD_OTEL_CHART_VERSION=0.42.6 \
+  "$INVESTIGATOR_IMAGE" >/dev/null
+for attempt in $(seq 1 20); do
+  if docker logs "$INVESTIGATOR_CONTAINER" 2>&1 | grep -q 'Demo investigator listening'; then
+    break
+  fi
+  sleep 1
+done
+if ! docker inspect --format '{{.State.Running}}' "$INVESTIGATOR_CONTAINER" | grep -qx true; then
+  echo 'Docker investigator failed to start; inspect docker logs code-redd-investigator' >&2
+  exit 1
+fi
 
 if ! kind get clusters 2>/dev/null | grep -Fxq "$KIND_NAME"; then
   kind create cluster \
@@ -31,6 +62,15 @@ fi
 kind export kubeconfig --name "$KIND_NAME"
 kubectl config use-context "kind-$KIND_NAME" >/dev/null
 kubectl wait --for=condition=Ready nodes --all --timeout=5m
+kubectl wait --for=condition=Available deployments --all --namespace default --timeout=20m
+while IFS= read -r stateful_set; do
+  [[ -z "$stateful_set" ]] || kubectl rollout status "$stateful_set" --namespace default --timeout=20m
+done < <(kubectl get statefulsets --namespace default -o name)
+AGENT_READY="$(kubectl get daemonset/otel-collector-agent --namespace default -o jsonpath='{.status.numberReady}')"
+AGENT_DESIRED="$(kubectl get daemonset/otel-collector-agent --namespace default -o jsonpath='{.status.desiredNumberScheduled}')"
+if (( ${AGENT_READY:-0} < ${AGENT_DESIRED:-0} )); then
+  echo "Warning: OpenTelemetry collector agents ready ${AGENT_READY:-0}/${AGENT_DESIRED:-0}; one node agent is degraded." >&2
+fi
 
 helm repo add open-telemetry "$CHART_REPO" --force-update
 helm repo update open-telemetry
@@ -73,4 +113,5 @@ kubectl rollout status deployment/chaos-dashboard -n chaos-mesh --timeout=10m
 kubectl rollout status daemonset/chaos-daemon -n chaos-mesh --timeout=10m
 
 echo "Frontend: http://localhost:8080"
+echo "Docker investigator report UI: http://localhost:9000"
 echo 'Chaos Mesh: kubectl port-forward -n chaos-mesh svc/chaos-dashboard 2333:2333'

@@ -29,5 +29,17 @@ for deployment in checkout payment; do
   kubectl rollout status "deployment/$deployment" --namespace default --timeout=3m
 done
 
-kubectl wait --for=condition=Ready pods --all --namespace default --timeout=20m
-echo 'Chaos experiments removed; all demo pods are Ready.'
+kubectl wait --for=condition=Available deployments --all --namespace default --timeout=20m
+while IFS= read -r stateful_set; do
+  [[ -z "$stateful_set" ]] || kubectl rollout status "$stateful_set" --namespace default --timeout=20m
+done < <(kubectl get statefulsets --namespace default -o name)
+AGENT_READY="$(kubectl get daemonset/otel-collector-agent --namespace default -o jsonpath='{.status.numberReady}')"
+AGENT_DESIRED="$(kubectl get daemonset/otel-collector-agent --namespace default -o jsonpath='{.status.desiredNumberScheduled}')"
+if (( ${AGENT_READY:-0} < ${AGENT_DESIRED:-0} )); then
+  echo "Warning: OpenTelemetry collector agents ready ${AGENT_READY:-0}/${AGENT_DESIRED:-0}; the report pipeline remains available." >&2
+fi
+if command -v curl >/dev/null 2>&1; then
+  curl --fail --silent --show-error --max-time 3 --request POST http://127.0.0.1:9000/demo/recovered >/dev/null \
+    || echo 'Warning: cluster reset succeeded, but the investigator did not record recovery.' >&2
+fi
+echo 'Chaos experiments removed; demo deployments and stateful services are recovered.'

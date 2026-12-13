@@ -17,7 +17,7 @@ This is a small demo cut of the supplied role spec. It keeps the moments the aud
 
 ## Role 4 — Human control
 
-- Use one page with the incident, evidence, hypothesis, and decision buttons.
+- Use the Docker-hosted investigator page with the incident timeline, report provenance, raw alert labels, evidence, hypothesis, and decision buttons.
 - Click **Block unsafe action** and show that setting payment replicas to zero is denied.
 - Explain that the approve button records a demo decision only. Use `scripts/reset.ps1` for the real recovery step.
 

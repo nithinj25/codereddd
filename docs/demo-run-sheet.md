@@ -13,14 +13,14 @@ Open these pages:
 - OpenTelemetry Demo: [http://localhost:8080](http://localhost:8080)
 - Demo Investigator: [http://localhost:9000](http://localhost:9000)
 
-The investigator page is served by the local Alertmanager receiver. It displays live webhook alerts, an evidence ID and hash, and a simple verified-versus-correlated explanation.
+The investigator page and report engine run in the Docker container `code-redd-investigator`. The page shows the Docker image/container identity, the kind node layout, the alert path, and a downloadable JSON report with the live Chaos Mesh target pod, raw webhook labels, timestamps, evidence ID/hash, and verified-versus-correlated claims.
 
 ## Recording sequence
 
 1. Show the healthy storefront and the Demo Investigator page.
 2. In a second PowerShell window, run `python .\scripts\inject.py S14`.
 3. Wait for the live `HighSpanErrorRate` alert for checkout to appear on the investigator page.
-4. Point out the evidence ID/hash and distinguish the measured alert from the suggested cause.
+4. Show that the report identifies the faulting namespace, workload and pod from the injection script, then open the raw Alertmanager payload and point out the evidence hash.
 5. Click **Show blind-spot escalation**, **Show handled 429**, and **Block unsafe action**. Each is visibly marked simulated.
 6. Run `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\reset.ps1` and show the workloads returning to Ready.
 

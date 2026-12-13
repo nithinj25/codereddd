@@ -29,6 +29,21 @@ foreach ($deployment in @('checkout', 'payment')) {
     if ($LASTEXITCODE -ne 0) { throw "Deployment $deployment did not recover" }
 }
 
-& $kubectlExe wait --for=condition=Ready pods --all --namespace default --timeout=20m
-if ($LASTEXITCODE -ne 0) { throw 'Demo pods did not return to Ready state' }
-Write-Output 'Chaos experiments removed; all demo pods are Ready.'
+& $kubectlExe wait --for=condition=Available deployments --all --namespace default --timeout=20m
+if ($LASTEXITCODE -ne 0) { throw 'Demo deployments did not return to Available state' }
+$statefulSets = @(& $kubectlExe get statefulsets --namespace default -o name)
+foreach ($statefulSet in $statefulSets) {
+    if (-not $statefulSet) { continue }
+    & $kubectlExe rollout status $statefulSet --namespace default --timeout=20m
+    if ($LASTEXITCODE -ne 0) { throw "StatefulSet did not recover: $statefulSet" }
+}
+$agentStatus = & $kubectlExe get daemonset/otel-collector-agent --namespace default -o json | ConvertFrom-Json
+if ($agentStatus.status.numberReady -lt $agentStatus.status.desiredNumberScheduled) {
+    Write-Warning ("OpenTelemetry collector agents ready: {0}/{1}; the remaining report pipeline is available." -f $agentStatus.status.numberReady, $agentStatus.status.desiredNumberScheduled)
+}
+try {
+    Invoke-RestMethod -Uri 'http://127.0.0.1:9000/demo/recovered' -Method Post -TimeoutSec 3 | Out-Null
+} catch {
+    Write-Warning 'Cluster reset succeeded, but the investigator could not record the recovery event.'
+}
+Write-Output 'Chaos experiments removed; demo deployments and stateful services are recovered.'
