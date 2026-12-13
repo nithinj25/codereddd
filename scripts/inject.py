@@ -4,11 +4,12 @@
 from __future__ import annotations
 
 import argparse
+import re
 import shutil
 import subprocess
 import sys
 from datetime import datetime, timezone
-from json import dumps
+from json import dumps, loads
 from pathlib import Path
 from urllib.error import URLError
 from urllib.request import Request, urlopen
@@ -69,21 +70,50 @@ def target_pods(kubectl: str, services: tuple[str, ...]) -> list[str]:
                 "default",
                 "--selector",
                 f"app.kubernetes.io/component={service}",
-                "--output",
-                "custom-columns=NAME:.metadata.name",
-                "--no-headers",
+                "--output=json",
             ],
             cwd=ROOT,
             capture_output=True,
             text=True,
             check=False,
         )
-        if result.returncode == 0:
-            pods.extend(line.strip() for line in result.stdout.splitlines() if line.strip())
+        if result.returncode != 0:
+            raise RuntimeError(f"Could not find the current {service} pod: {result.stderr.strip()}")
+        items = loads(result.stdout).get("items", [])
+        ready = [
+            pod
+            for pod in items
+            if not pod.get("metadata", {}).get("deletionTimestamp")
+            and any(
+                condition.get("type") == "Ready" and condition.get("status") == "True"
+                for condition in pod.get("status", {}).get("conditions", [])
+            )
+        ]
+        if not ready:
+            raise RuntimeError(f"No Ready, non-terminating pod was found for {service}")
+        ready.sort(key=lambda pod: pod.get("metadata", {}).get("name", ""))
+        pods.append(str(ready[0]["metadata"]["name"]))
     return pods
 
 
-def record_scenario(kubectl: str, scenario_id: str) -> None:
+def restrict_manifest_to_pods(manifest: str, pods: list[str]) -> str:
+    pattern = re.compile(
+        r"(?m)^(?P<indent>[ \t]*)labelSelectors:\n(?P=indent)  app\.kubernetes\.io/component: [^\n]+"
+    )
+
+    def replacement(match: re.Match[str]) -> str:
+        indent = match.group("indent")
+        lines = [f"{indent}pods:", f"{indent}  default:"]
+        lines.extend(f"{indent}    - {pod}" for pod in pods)
+        return "\n".join(lines)
+
+    scoped, count = pattern.subn(replacement, manifest)
+    if not count:
+        raise RuntimeError("Could not scope the scenario manifest to its live target pods")
+    return scoped
+
+
+def record_scenario(kubectl: str, scenario_id: str, pods: list[str]) -> None:
     details = SCENARIO_DETAILS[scenario_id]
     services = details["target_services"]
     context = {
@@ -92,7 +122,7 @@ def record_scenario(kubectl: str, scenario_id: str) -> None:
         "fault_type": details["fault_type"],
         "namespace": "default",
         "target": " → ".join(services),
-        "target_pods": target_pods(kubectl, services),
+        "target_pods": pods,
         "expected_alert": details["expected_alert"],
         "injected_at": datetime.now(timezone.utc).isoformat(),
     }
@@ -117,6 +147,7 @@ def main() -> int:
     args = parser.parse_args()
 
     kubectl = kubectl_command()
+    details = SCENARIO_DETAILS[args.id]
     scenario_file = str(SCENARIOS[args.id])
     print(f"Applying {args.id}; see scenarios/catalog.md for its provisional meaning.")
     subprocess.run(
@@ -126,9 +157,21 @@ def main() -> int:
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
     )
-    result = subprocess.run([kubectl, "apply", "--filename", scenario_file], cwd=ROOT, check=False)
+    try:
+        pods = target_pods(kubectl, details["target_services"])
+        manifest = restrict_manifest_to_pods(Path(scenario_file).read_text(encoding="utf-8"), pods)
+    except (OSError, ValueError, RuntimeError) as error:
+        print(f"inject: {error}", file=sys.stderr)
+        return 1
+    result = subprocess.run(
+        [kubectl, "apply", "--filename", "-"],
+        cwd=ROOT,
+        input=manifest,
+        text=True,
+        check=False,
+    )
     if result.returncode == 0:
-        record_scenario(kubectl, args.id)
+        record_scenario(kubectl, args.id, pods)
     return result.returncode
 
 

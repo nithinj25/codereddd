@@ -112,6 +112,12 @@ kubectl rollout status deployment/chaos-controller-manager -n chaos-mesh --timeo
 kubectl rollout status deployment/chaos-dashboard -n chaos-mesh --timeout=10m
 kubectl rollout status daemonset/chaos-daemon -n chaos-mesh --timeout=10m
 
+if pgrep -f "[w]atch_status.py" >/dev/null 2>&1; then
+  pkill -f "[w]atch_status.py" || true
+fi
+nohup python3 "$ROOT_DIR/scripts/watch_status.py" >/dev/null 2>&1 </dev/null &
+
 echo "Frontend: http://localhost:8080"
 echo "Docker investigator report UI: http://localhost:9000"
+echo 'Live dashboard checks kind nodes, demo pods, telemetry, Prometheus, Alertmanager, and Chaos Mesh every 5 seconds.'
 echo 'Chaos Mesh: kubectl port-forward -n chaos-mesh svc/chaos-dashboard 2333:2333'

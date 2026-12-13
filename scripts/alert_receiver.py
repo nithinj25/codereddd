@@ -28,6 +28,12 @@ HTML = r"""<!doctype html>
     .guide{padding:18px 20px;margin-bottom:18px;border-color:#355570}.guide-opening{display:flex;gap:12px;align-items:baseline;border:1px solid #2e5e67;background:#0d2228;border-radius:10px;padding:10px 12px;margin-bottom:12px}.guide-opening small{color:var(--cyan);font-size:9px;font-weight:850;letter-spacing:.12em;white-space:nowrap}.guide-opening strong{font-size:12px}.guide-layout{display:grid;grid-template-columns:minmax(230px,.8fr) minmax(0,1.7fr);gap:12px}.guide-steps{display:flex;flex-direction:column;gap:6px}.guide-step{display:flex;align-items:center;gap:9px;background:#0b1423;border:1px solid #24334d;border-radius:10px;padding:9px 11px;color:var(--muted);font-size:11px}.guide-step.active{border-color:#4d8b9b;background:#102532;color:var(--ink)}.guide-step.done{color:#9fe6c9;border-color:#28523f}.guide-step .step-num{display:grid;place-items:center;width:22px;height:22px;border-radius:7px;background:#1d2b40;font-size:10px;font-weight:800}.guide-card{background:#0d1727;border:1px solid #2a3c57;border-radius:12px;padding:15px 16px;min-height:200px}.guide-card .guide-eyebrow{color:var(--cyan);font-size:9px;font-weight:850;letter-spacing:.15em;text-transform:uppercase}.guide-card h3{margin:6px 0 10px;font-size:16px}.guide-card blockquote{margin:5px 0 13px;padding:10px 12px;border-left:3px solid var(--cyan);background:#11232b;color:#e1fff7;border-radius:0 8px 8px 0;font-size:13px}.guide-card .say-label,.guide-card .do-label{font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:800}.guide-command{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#080f1b;border:1px solid #25344a;border-radius:8px;padding:8px 10px;margin-top:5px}.guide-command code{font-size:10px;overflow-wrap:anywhere;color:#c4d7ff}.guide-command button{background:#1b3150;color:white;border:1px solid #36547d;border-radius:7px;padding:6px 9px;font-size:10px;font-weight:750;cursor:pointer;flex:0 0 auto}.guide-rules{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.guide-rule{font-size:10px;border-radius:99px;padding:5px 9px;border:1px solid #2b4654;background:#10232a;color:#bff9ef}.guide-rule.hypothesis{border-color:#65512f;background:#292216;color:#ffe0a5}.guide-rule.simulated{border-color:#67404b;background:#2b1b24;color:#ffc1ca}.btn:disabled{opacity:.4;cursor:not-allowed;filter:saturate(.4)}
     @media(max-width:1000px){.runtime-grid{grid-template-columns:1fr 1fr}.content{grid-template-columns:1fr}.incident-list{max-height:260px}.hero{align-items:flex-start;flex-direction:column}.hero-side{width:100%}.guide-layout{grid-template-columns:1fr 1.4fr}}
     @media(max-width:650px){.shell{padding:16px 12px 38px}.topbar{align-items:flex-start;gap:12px}.top-actions{justify-content:flex-end}.brand-sub{display:none}.runtime-grid{grid-template-columns:1fr 1fr}.flowline{grid-template-columns:1fr;gap:10px}.flowstep:not(:last-child):after{display:none}.report-stats{grid-template-columns:1fr 1fr}.details-grid{grid-template-columns:1fr}.resource-grid{grid-template-columns:1fr 1fr}.report-head{flex-direction:column}.report-tools{justify-content:flex-start}.provenance{align-items:flex-start;flex-direction:column}.guide-layout{grid-template-columns:1fr}.guide-command{align-items:flex-start;flex-direction:column}}
+    .system-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.runtime-card .health-state{display:inline-flex;align-items:center;gap:6px;margin-top:9px;padding:3px 7px;border-radius:99px;font-size:9px;font-weight:850;letter-spacing:.08em;text-transform:uppercase}.health-state:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}.runtime-card.healthy{border-color:#285640}.runtime-card.healthy .health-state{background:#123324;color:var(--green)}.runtime-card.degraded{border-color:#705a32}.runtime-card.degraded .health-state{background:#302719;color:var(--amber)}.runtime-card.degraded .health-state:before{background:var(--amber)}.runtime-card.starting,.runtime-card.unknown,.runtime-card.missing{border-color:#44516a}.runtime-card.starting .health-state,.runtime-card.unknown .health-state{background:#202a3b;color:#c1cee2}.runtime-card.missing .health-state{background:#351e28;color:var(--red)}
+    .flowline{grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.flowstep{align-items:flex-start;padding:3px 0}.flowstep:not(:last-child):after{margin-top:15px;min-width:8px}.flowstep .flowtext b{white-space:normal}.flowstep .flowtext small{white-space:normal}.flowstep.waiting .flowicon{background:#182233;color:#9aabc4;border-color:#35425a}.flowstep.active .flowicon{background:#352b18;color:var(--amber);border-color:#806335;animation:flow-pulse 1.5s ease-in-out infinite}.flowstep.done .flowicon{background:#103025;color:var(--green);border-color:#2e725b}.flow-caption{max-width:55%;text-align:right}.process-panel{padding:18px 20px;margin-bottom:18px}.process-banner{border:1px solid #2e465a;background:#0d1d29;border-radius:11px;padding:11px 13px;margin-bottom:12px;color:#d5e7ff;font-size:12px}.process-banner strong{color:var(--cyan)}.process-list{display:grid;gap:7px}.process-item{display:grid;grid-template-columns:100px minmax(0,1fr) auto;gap:10px;align-items:center;border:1px solid #293951;border-radius:10px;padding:10px 12px;background:#0b1423}.process-item.done{border-color:#28523f}.process-item.pending{border-style:dashed;color:var(--muted)}.process-time{font:10px ui-monospace,monospace;color:var(--muted)}.process-copy b{display:block;font-size:11px}.process-copy small{display:block;color:var(--muted);font-size:10px;margin-top:2px;overflow-wrap:anywhere}.process-source{font-size:9px;text-transform:uppercase;letter-spacing:.08em;font-weight:800;color:var(--cyan);white-space:nowrap}.process-item.simulated{border-color:#67404b;background:#211922}.process-item.simulated .process-source{color:var(--amber)}.process-item.pending .process-source{color:var(--muted)}
+    .process-item.hypothesis{border-color:#66502f;background:#241e15}.process-item.hypothesis .process-source{color:var(--amber)}
+    @keyframes flow-pulse{50%{box-shadow:0 0 0 5px #ffc66d22}}
+    @media(max-width:1100px){.flowline{grid-template-columns:repeat(4,minmax(0,1fr))}.system-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media(max-width:650px){.system-grid{grid-template-columns:1fr 1fr}.flowline{grid-template-columns:1fr 1fr}.flowstep:not(:last-child):after{display:none}.process-item{grid-template-columns:1fr;gap:4px}.process-source{white-space:normal}.flow-caption{max-width:100%}}
   </style>
 </head>
 <body>
@@ -37,27 +43,37 @@ HTML = r"""<!doctype html>
       <div class="top-actions"><span id="feed-status" class="pill live"><i class="dot"></i> LIVE WEBHOOK</span><span class="pill demo">DEMO · HUMAN CONTROL</span></div>
     </nav>
     <section class="hero">
-      <div><div class="eyebrow">INCIDENT RESPONSE / ROLE 1 → ROLE 4</div><h1>Incident command center</h1><p>Follow a fault from the Docker-backed demo stack through Prometheus and Alertmanager into a traceable investigator report. Select an incident to inspect its real alert evidence.</p></div>
+      <div><div class="eyebrow">LIVE DEMO DASHBOARD</div><h1>Watch the incident move</h1><p>See which parts of the demo are healthy, then follow the simulated fault through live telemetry, the alert, the Docker report, and recovery.</p></div>
       <aside class="hero-side"><div class="docker-label">● REPORT ENGINE · DOCKER CONTAINER</div><strong id="runtime-name">code-redd-investigator</strong><small id="runtime-image">Loading image and runtime details…</small></aside>
     </section>
     <section class="panel runtime">
-      <div class="section-head"><h2>Demo environment &amp; report provenance</h2><small id="platform-updated">Reading platform details…</small></div>
-      <div id="runtime-grid" class="runtime-grid">
-        <div class="runtime-card"><span class="k">Docker engine</span><strong>Loading…</strong><small>Docker Desktop</small></div>
-        <div class="runtime-card"><span class="k">Kubernetes</span><strong>kind / code-redd</strong><small>1 control plane · 2 workers</small></div>
-        <div class="runtime-card"><span class="k">Telemetry stack</span><strong>OpenTelemetry Demo</strong><small>Chart 0.42.6 · Prometheus · Alertmanager</small></div>
-        <div class="runtime-card"><span class="k">Report creation</span><strong>Inside Docker</strong><small>Alert payload → evidence record → JSON report</small></div>
+      <div class="section-head"><h2>System health · live checks</h2><small id="platform-updated">Waiting for Kubernetes status…</small></div>
+      <div id="runtime-grid" class="runtime-grid system-grid">
+        <div class="runtime-card unknown"><span class="k">Investigator</span><strong>Checking…</strong><small>Docker report service</small><span class="health-state">Connecting</span></div>
+        <div class="runtime-card unknown"><span class="k">kind cluster</span><strong>Checking…</strong><small>Control plane and workers</small><span class="health-state">Connecting</span></div>
+        <div class="runtime-card unknown"><span class="k">Demo app</span><strong>Checking…</strong><small>Frontend, checkout, payment</small><span class="health-state">Connecting</span></div>
+        <div class="runtime-card unknown"><span class="k">Telemetry</span><strong>Checking…</strong><small>Collector and metric sources</small><span class="health-state">Connecting</span></div>
+        <div class="runtime-card unknown"><span class="k">Prometheus</span><strong>Checking…</strong><small>Alert rules</small><span class="health-state">Connecting</span></div>
+        <div class="runtime-card unknown"><span class="k">Alertmanager</span><strong>Checking…</strong><small>Webhook delivery</small><span class="health-state">Connecting</span></div>
+        <div class="runtime-card unknown"><span class="k">Chaos Mesh</span><strong>Checking…</strong><small>Fault injection controller</small><span class="health-state">Connecting</span></div>
       </div>
     </section>
     <section class="panel flow">
-      <div class="section-head"><h2>Live investigation flow</h2><small id="flow-caption">Waiting for a real alert</small></div>
+      <div class="section-head"><h2>Incident path · steps light up as they happen</h2><small id="flow-caption" class="flow-caption">Waiting for a scenario</small></div>
       <div id="flowline" class="flowline">
-        <div class="flowstep"><span class="flowicon">01</span><span class="flowtext"><b>Docker + kind</b><small>demo workloads</small></span></div>
-        <div class="flowstep"><span class="flowicon">02</span><span class="flowtext"><b>Telemetry</b><small>OTel / cAdvisor</small></span></div>
-        <div class="flowstep"><span class="flowicon">03</span><span class="flowtext"><b>Prometheus</b><small>alert rule</small></span></div>
-        <div class="flowstep"><span class="flowicon">04</span><span class="flowtext"><b>Alertmanager</b><small>POST /alerts</small></span></div>
-        <div class="flowstep"><span class="flowicon">05</span><span class="flowtext"><b>Docker report</b><small>evidence + diagnosis</small></span></div>
+        <div class="flowstep waiting"><span class="flowicon">01</span><span class="flowtext"><b>Docker + kind</b><small>demo system</small></span></div>
+        <div class="flowstep waiting"><span class="flowicon">02</span><span class="flowtext"><b>Chaos Mesh</b><small>fault injected</small></span></div>
+        <div class="flowstep waiting"><span class="flowicon">03</span><span class="flowtext"><b>Telemetry</b><small>traces / metrics</small></span></div>
+        <div class="flowstep waiting"><span class="flowicon">04</span><span class="flowtext"><b>Prometheus</b><small>rule matched</small></span></div>
+        <div class="flowstep waiting"><span class="flowicon">05</span><span class="flowtext"><b>Alertmanager</b><small>webhook sent</small></span></div>
+        <div class="flowstep waiting"><span class="flowicon">06</span><span class="flowtext"><b>Investigator</b><small>report built</small></span></div>
+        <div class="flowstep waiting"><span class="flowicon">07</span><span class="flowtext"><b>Recovery</b><small>reset complete</small></span></div>
       </div>
+    </section>
+    <section class="panel process-panel">
+      <div class="section-head"><h2>Live process · what each component did</h2><small id="process-updated">Waiting for an injected fault</small></div>
+      <div id="process-banner" class="process-banner">The demo is ready. Run <b>python .\scripts\inject.py S14</b> and this timeline will update as the alert travels through the system.</div>
+      <div id="process-list" class="process-list"><div class="empty">No incident steps yet. Live Kubernetes health is shown above.</div></div>
     </section>
     <section class="panel guide">
       <div class="section-head"><h2>Presenter guide · follow the next step</h2><small id="guide-progress">Loading demo steps…</small></div>
@@ -98,10 +114,14 @@ HTML = r"""<!doctype html>
     const fmt=value=>{if(!value)return 'Not included in alert';const date=new Date(value);return Number.isNaN(date.getTime())?String(value):date.toLocaleString()};
     const val=(value,fallback='Not included in alert')=>value===undefined||value===null||value===''?fallback:value;
     function toast(text){const t=$('toast');t.textContent=text;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
-    async function loadPlatform(){try{const r=await fetch('/platform',{cache:'no-store'});if(!r.ok)throw Error('platform unavailable');platform=await r.json();renderPlatform();renderGuide()}catch(e){$('platform-updated').textContent='Platform details unavailable'} }
-    function renderPlatform(){if(!platform)return;const p=platform; $('runtime-name').textContent=p.runtime.container_name||'code-redd-investigator';$('runtime-image').textContent=`${p.runtime.image} · container ${p.runtime.hostname}`;$('platform-updated').textContent=`Runtime metadata · ${fmt(p.generated_at)}`;
-      const nodes=p.cluster.nodes.map(n=>`${n.name} · ${n.role}`).join('<br>');
-      $('runtime-grid').innerHTML=`<article class="runtime-card"><span class="k">Docker Desktop engine</span><strong>${esc(p.runtime.engine)}</strong><small>WSL resource cap: ${esc(p.runtime.resource_cap)}<br>Investigator runs in this Docker engine.</small></article><article class="runtime-card"><span class="k">Docker report container</span><strong>${esc(p.runtime.container_name)}</strong><small>${esc(p.runtime.image)}<br>Container ID: ${esc(p.runtime.hostname)}</small></article><article class="runtime-card"><span class="k">kind cluster · ${esc(p.cluster.name)}</span><strong>3 Docker node containers</strong><small>${nodes}</small></article><article class="runtime-card"><span class="k">Telemetry stack</span><strong>OpenTelemetry Demo ${esc(p.otel.chart_version)}</strong><small>Collector → spanmetrics · Prometheus → Alertmanager</small></article>`;
+    async function loadPlatform(){try{const r=await fetch('/platform',{cache:'no-store'});if(!r.ok)throw Error('platform unavailable');platform=await r.json();renderPlatform();renderFlow();renderGuide()}catch(e){$('platform-updated').textContent='Platform details unavailable'} }
+    function renderPlatform(){if(!platform)return;const p=platform,s=p.system||{},components=s.components||{};$('runtime-name').textContent=p.runtime.container_name||'code-redd-investigator';$('runtime-image').textContent=`${p.runtime.image} · container ${p.runtime.hostname}`;$('platform-updated').textContent=s.checked_at?`Kubernetes checked ${new Date(s.checked_at).toLocaleTimeString()} · every 5 sec`:s.error?`Kubernetes check unavailable · ${esc(s.error)}`:'Waiting for the live Kubernetes checker…';
+      const stateNames={healthy:'RUNNING',degraded:'DEGRADED',starting:'STARTING',missing:'NOT FOUND',unknown:'CHECKING'};
+      const card=(label,value,detail,state)=>`<article class="runtime-card ${esc(state)}"><span class="k">${esc(label)}</span><strong>${esc(value)}</strong><small>${esc(detail)}</small><span class="health-state">${stateNames[state]||'CHECKING'}</span></article>`;
+      const group=(key,label,defaultDetail)=>{const c=components[key]||{};return card(label,c.total?`${c.ready}/${c.total} ready`:c.state==='missing'?'Not found':'Checking…',c.detail||defaultDetail,c.state||'unknown')};
+      const cluster=s.cluster||{},nodes=Array.isArray(cluster.nodes)?cluster.nodes:[],nodeNames=nodes.map(n=>`${n.name}: ${n.ready?'Ready':'Not Ready'}`).join(' · '),clusterState=cluster.total?(cluster.ready===cluster.total?'healthy':cluster.ready?'degraded':'starting'):'unknown';
+      const workloads=s.workloads||{},workloadState=workloads.total?(workloads.ready===workloads.total?'healthy':workloads.ready?'degraded':'starting'):'unknown';
+      $('runtime-grid').innerHTML=card('Docker · investigator',p.runtime.container_name,`${p.runtime.engine} · ${p.runtime.image} · cap ${p.runtime.resource_cap}`,'healthy')+card('kind cluster',`${cluster.ready||0}/${cluster.total||0} nodes Ready`,nodeNames||'Waiting for kubectl status snapshot',clusterState)+card('Demo app',`${workloads.ready||0}/${workloads.total||0} pods Ready`,'All pods in the default namespace',workloadState)+group('storefront','Storefront + checkout + payment','Frontend and critical service pods')+group('telemetry','Telemetry sources','Collector agents and kube-state-metrics')+group('prometheus','Prometheus','Alert rules and telemetry queries')+group('alertmanager','Alertmanager','Alert grouping and webhook delivery')+group('chaos_mesh','Chaos Mesh','Fault injection controllers and agents');
     }
     function renderList(){const root=$('incident-list'),items=[...currentData.incidents].sort((a,b)=>(b.created_at||'').localeCompare(a.created_at||''));$('incident-count').textContent=`${items.length} report${items.length===1?'':'s'}`;if(!items.length){root.innerHTML='<div class="empty">No live reports yet.<br><br>Run <b>python .\\scripts\\inject.py S14</b> in the repo to inject the demo fault. The page refreshes automatically when Alertmanager posts the alert.</div>';return}
       root.innerHTML=items.map(i=>`<button class="incident-row ${i.id===selectedId?'selected':''}" data-id="${esc(i.id)}"><span class="incident-row-top"><strong>${esc(i.id)} · ${esc(i.evidence_id)}</strong><span class="state ${i.status==='resolved'?'resolved':''}">${esc(i.status||'unknown')}</span></span><p>${esc(i.title||i.alertname)}</p><small>${esc(i.service||i.container||i.resource?.deployment||'demo cluster')} · ${esc(fmt(i.created_at))}</small></button>`).join('');root.querySelectorAll('[data-id]').forEach(b=>b.addEventListener('click',()=>{selectedId=b.dataset.id;renderList();renderReport()}));
@@ -135,12 +155,24 @@ HTML = r"""<!doctype html>
       $('guide-eyebrow').textContent=complete?'ALL STEPS COMPLETE':'YOUR NEXT STEP';$('guide-title').textContent=complete?'Demo complete':cues[index][0];$('guide-say').textContent=cues[index][1];$('guide-command-wrap').hidden=!cues[index][2];$('guide-command').textContent=cues[index][2];$('copy-command').hidden=!cues[index][2];
       document.querySelectorAll('button[data-event]').forEach(button=>{const hasReport=Boolean(report),alreadyShown=shown.has(button.dataset.event),labels={blindspot:'Blind-spot escalation',429:'Handled 429 retry',block:'Block unsafe action',approve:'Approve demo action'};button.disabled=!hasReport||alreadyShown;button.textContent=alreadyShown?`✓ ${labels[button.dataset.event]} · shown`:`${button.dataset.event==='blindspot'?'01':button.dataset.event==='429'?'02':button.dataset.event==='block'?'03':'04'} · ${labels[button.dataset.event]}`});
     }
-    function renderFlow(){const active=currentData.incidents.length>0,s=currentData.scenario;document.querySelectorAll('.flowstep').forEach((step,index)=>step.classList.toggle('done',active||Boolean(s&&index<2)||index===0));$('flow-caption').textContent=active?`${s?.id?s.id+' · ':''}${currentData.incidents.length} live report${currentData.incidents.length===1?'':'s'} from the Alertmanager webhook`:s?`${s.id} fault ${s.status} · waiting for ${s.expected_alert}`:'Waiting for a real alert'}
+    function renderFlow(){const s=currentData.scenario,i=currentScenarioReport(),sys=platform?.system||{},cluster=sys.cluster||{},workloads=sys.workloads||{},systemReady=Boolean(platform&&cluster.total&&cluster.ready===cluster.total),injected=Boolean(s),detected=Boolean(i),recovered=s?.status==='recovered';const done=[systemReady,injected,detected,detected,Boolean(i?.first_webhook_received_at||i?.created_at),Boolean(i?.report_created_at||i?.created_at),recovered];const firstPending=done.findIndex(value=>!value);const titles=[['Docker + kind',systemReady?`${cluster.ready}/${cluster.total} nodes ready`:'checking cluster'],['Chaos Mesh',injected?`${s.id} · ${(s.target_pods||[]).join(', ')||s.target}`:'ready for S14'],['Telemetry',detected?i.signal_source||i.signal:'watching for signal'],['Prometheus',detected?i.alertname:`waiting for ${s?.expected_alert||'a rule match'}`],['Alertmanager',detected?'POST /alerts received':'waiting for webhook'],['Investigator',detected?`${i.id} · report in Docker`:'waiting to build report'],['Recovery',recovered?'reset confirmed':injected?'waiting for reset':'after the demo']];$('flowline').innerHTML=titles.map((entry,index)=>{const state=done[index]?'done':index===firstPending?'active':'waiting';return `<div class="flowstep ${state}"><span class="flowicon">${done[index]?'✓':String(index+1).padStart(2,'0')}</span><span class="flowtext"><b>${entry[0]}</b><small>${esc(entry[1])}</small></span></div>`}).join('');$('flow-caption').textContent=recovered?`${s.id} complete · all demo steps recorded`:detected?`${s?.id||'Alert'} · ${i.alertname} reached report ${i.id}`:injected?`${s.id} injected · live alert detection in progress`:systemReady?`${workloads.ready||0}/${workloads.total||0} demo pods ready · waiting for S14`:'Waiting for the system health check';
+      const timeline=[];const add=(at,title,detail,source,kind='done')=>timeline.push({at,title,detail,source,kind});
+      if(s){add(s.injected_at,'Fault injected by Chaos Mesh',`${s.id} · ${s.fault_type} · target ${s.target_pods?.join(', ')||s.target||'pod not reported'}`,'CHAOS MESH')}
+      if(i){add(i.report_created_at||i.created_at,'Investigator suggested a possible cause',`${i.correlated||'No rule-based hint is available.'} This is a hypothesis, not a proven root cause.`,'HYPOTHESIS','hypothesis')}
+      if(i){add(i.starts_at,`Prometheus rule fired · ${i.alertname}`,`${i.signal_source||i.signal} detected ${i.service||i.container||'a demo signal'} · ${i.description||'Alert condition matched.'}`,'PROMETHEUS');add(i.first_webhook_received_at||i.created_at,'Alertmanager delivered the alert','Webhook POST /alerts reached the investigator service.','ALERTMANAGER');add(i.report_created_at||i.created_at,`Investigator built report ${i.id}`,`Evidence ${i.evidence_id} · SHA-256 ${String(i.evidence_sha256||'').slice(0,16)}… · report created inside Docker.`,'DOCKER INVESTIGATOR')}
+      for(const event of currentData.events.filter(event=>!s||event.scenario_id===s.id)){add(event.created_at,event.title,event.detail,'SIMULATED','simulated')}
+      if(recovered){add(s.recovered_at,'Demo workloads recovered','Reset script removed the Chaos Mesh fault and recorded recovery.','RESET SCRIPT')}
+      if(s&&!i){add(null,`Waiting for ${s.expected_alert}`,`Prometheus is watching the live telemetry. The report and simulated examples unlock when the webhook arrives.`,'WAITING','pending')}
+      timeline.sort((a,b)=>(a.at?Date.parse(a.at):Number.MAX_SAFE_INTEGER)-(b.at?Date.parse(b.at):Number.MAX_SAFE_INTEGER));
+      const systemState=sys.state||'checking';$('process-updated').textContent=s?`${s.id} · ${recovered?'run complete':i?'alert received':'fault active'}`:`${systemState==='healthy'?'System ready':'Checking system'} · refreshes live`;
+      $('process-banner').innerHTML=!s?(systemReady?`<strong>System ready.</strong> Run <b>python .\\scripts\\inject.py S14</b> to start the demo and watch each real component report its step.`:`<strong>System checks are ${esc(systemState)}.</strong> The cards above show the latest node and workload health.`):recovered?`<strong>${esc(s.id)} finished.</strong> The reset script restored the workloads; the report preserves the pod, live alert, and recovery time.`:i?`<strong>Alert received.</strong> Prometheus matched <b>${esc(i.alertname)}</b>, Alertmanager delivered it, and the Docker investigator created <b>${esc(i.id)}</b>. The diagnosis is a clue; the buttons below are simulated examples.`:`<strong>${esc(s.id)} is active.</strong> Chaos Mesh targeted <b>${esc((s.target_pods||[]).join(', ')||s.target)}</b>. Waiting for the real <b>${esc(s.expected_alert)}</b> alert from Prometheus.`;
+      $('process-list').innerHTML=timeline.length?timeline.map(item=>`<article class="process-item ${item.kind}"><span class="process-time">${item.at?esc(new Date(item.at).toLocaleTimeString()):'WAITING'}</span><span class="process-copy"><b>${esc(item.title)}</b><small>${esc(item.detail)}</small></span><span class="process-source">${esc(item.source)}</span></article>`).join(''):'<div class="empty">The component-by-component timeline appears here after you inject a fault.</div>';
+    }
     async function refresh(){if(refreshBusy)return;refreshBusy=true;try{const r=await fetch('/incidents',{cache:'no-store'});if(!r.ok)throw Error('webhook feed unavailable');currentData=await r.json();const preferred=currentScenarioReport(),selected=currentData.incidents.find(i=>i.id===selectedId),staleForScenario=selected&&currentData.scenario&&selected.scenario_id===currentData.scenario.id&&new Date(selected.starts_at).getTime()<new Date(currentData.scenario.injected_at).getTime()-30000;if(!selected||staleForScenario||(!currentData.scenario&&selected.scenario_id))selectedId=preferred?.id||(currentData.scenario?null:currentData.incidents[0]?.id)||null;$('feed-status').innerHTML='<i class="dot"></i> LIVE WEBHOOK';$('feed-status').classList.add('live');$('feed-status').classList.remove('pending');renderList();renderReport();renderEvents();renderFlow();renderGuide()}catch(e){$('feed-status').textContent='WEBHOOK FEED OFFLINE';$('feed-status').classList.remove('live');$('feed-status').classList.add('pending')}finally{refreshBusy=false}}
     async function downloadReport(){const i=currentData.incidents.find(x=>x.id===selectedId);if(!i)return;try{const r=await fetch(`/report/${encodeURIComponent(i.id)}`);if(!r.ok)throw Error('report download failed');const blob=await r.blob(),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`${i.id}-report.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);toast('Report downloaded with Docker provenance and alert evidence.')}catch(e){toast(e.message)}}
     document.querySelectorAll('button[data-event]').forEach(button=>button.addEventListener('click',async()=>{button.classList.add('disabled');try{const r=await fetch('/demo-event',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:button.dataset.event})});const d=await r.json();if(!r.ok)throw Error(d.message||'Could not record demo action');toast(`${d.message} · simulated`);await refresh()}catch(e){toast(e.message)}finally{button.classList.remove('disabled')}}));
     $('copy-command').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('guide-command').textContent);toast('Command copied. Paste it into PowerShell.')}catch(e){toast('Select and copy the command shown in this box.')}});
-    loadPlatform();refresh();setInterval(refresh,2500);setInterval(loadPlatform,15000);
+    loadPlatform();refresh();setInterval(refresh,2500);setInterval(loadPlatform,5000);
   </script>
 </body>
 </html>"""
@@ -151,6 +183,12 @@ DEMO_EVENTS: deque[dict[str, object]] = deque(maxlen=30)
 SCENARIO_CONTEXT: dict[str, object] | None = None
 STATE_LOCK = Lock()
 RESET_AT = datetime.min.replace(tzinfo=timezone.utc)
+SYSTEM_SNAPSHOT: dict[str, object] = {
+    "state": "checking",
+    "checked_at": None,
+    "cluster": {"ready": 0, "total": 0, "nodes": []},
+    "components": {},
+}
 
 
 def platform_details() -> dict[str, object]:
@@ -187,6 +225,7 @@ def platform_details() -> dict[str, object]:
             "evidence_source": "Received Alertmanager webhook payload",
             "report_format": "JSON",
         },
+        "system": json.loads(json.dumps(SYSTEM_SNAPSHOT)),
     }
 
 
@@ -288,7 +327,7 @@ class AlertReceiver(BaseHTTPRequestHandler):
                             incident["scenario_context"] = SCENARIO_CONTEXT.copy()
             self._send_json(200, {"status": "recovered" if SCENARIO_CONTEXT else "no_scenario"})
             return
-        if self.path not in {"/alerts", "/demo-event", "/demo/scenario"}:
+        if self.path not in {"/alerts", "/demo-event", "/demo/scenario", "/system/status"}:
             self.send_error(404)
             return
 
@@ -303,6 +342,9 @@ class AlertReceiver(BaseHTTPRequestHandler):
             return
         if self.path == "/demo/scenario":
             self._demo_scenario(payload)
+            return
+        if self.path == "/system/status":
+            self._system_status(payload)
             return
 
         alert_count = len(payload.get("alerts", [])) if isinstance(payload, dict) else 0
@@ -378,6 +420,8 @@ class AlertReceiver(BaseHTTPRequestHandler):
                     "evidence_id": f"E-{len(INCIDENTS) + 1:04d}",
                     "fingerprint": fingerprint,
                     "created_at": created_at,
+                    "report_created_at": created_at,
+                    "first_webhook_received_at": created_at,
                 }
                 INCIDENTS.appendleft(existing)
             existing.update({
@@ -401,6 +445,7 @@ class AlertReceiver(BaseHTTPRequestHandler):
                 "evidence_sha256": evidence_hash,
                 "raw_evidence": evidence,
                 "last_seen_at": created_at,
+                "last_webhook_received_at": created_at,
                 "scenario_id": scenario_context.get("id") if scenario_context else None,
                 "scenario_context": scenario_context,
             })
@@ -426,6 +471,23 @@ class AlertReceiver(BaseHTTPRequestHandler):
             DEMO_EVENTS.clear()
             SCENARIO_CONTEXT = context
         self._send_json(200, {"status": "recorded", "scenario": context})
+
+    def _system_status(self, payload: object) -> None:
+        global SYSTEM_SNAPSHOT
+        if not isinstance(payload, dict) or not isinstance(payload.get("components"), dict):
+            self.send_error(400, "Expected a system snapshot with components")
+            return
+        snapshot = {
+            "state": str(payload.get("state", "unknown")),
+            "checked_at": str(payload.get("checked_at") or datetime.now(timezone.utc).isoformat()),
+            "cluster": payload.get("cluster") if isinstance(payload.get("cluster"), dict) else {},
+            "workloads": payload.get("workloads") if isinstance(payload.get("workloads"), dict) else {},
+            "components": payload["components"],
+            "error": str(payload.get("error", "")),
+        }
+        with STATE_LOCK:
+            SYSTEM_SNAPSHOT = snapshot
+        self._send_json(200, {"status": "recorded", "checked_at": snapshot["checked_at"]})
 
     def _demo_event(self, payload: object) -> None:
         kind = payload.get("kind") if isinstance(payload, dict) else None

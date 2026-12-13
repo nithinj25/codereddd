@@ -15,7 +15,11 @@ Open these pages:
 
 The investigator page and report engine run in the Docker container `code-redd-investigator`. The page shows the Docker image/container identity, the kind node layout, the alert path, and a downloadable JSON report with the live Chaos Mesh target pod, raw webhook labels, timestamps, evidence ID/hash, and verified-versus-correlated claims.
 
-The **Presenter guide** at the top gives the next action and a sentence to say. The four demo buttons start disabled; they unlock only when the expected live alert arrives and each can be recorded once per injection. The guide marks the run complete when `reset.ps1` reports recovery.
+The dashboard polls a read-only Kubernetes status watcher every five seconds. It shows Ready nodes, demo pods, telemetry sources, Prometheus, Alertmanager, and Chaos Mesh. The incident path and event timeline then light up as the real scenario, alert, webhook, report, and reset events arrive. The alert timestamp comes from Prometheus; webhook receipt and report creation times come from the investigator container.
+
+`inject.py` now chooses a Ready, non-terminating target pod and scopes the Chaos Mesh fault to that exact pod. The same pod name is attached to the scenario report and shown in the live timeline.
+
+The **Presenter guide** gives the next action and a sentence to say. The four demo buttons start disabled; they unlock only when the expected live alert arrives and each can be recorded once per injection. The guide marks the run complete when `reset.ps1` reports recovery. Interactions are visibly simulated and do not call Gemini or change Kubernetes.
 
 ## Recording sequence
 
@@ -31,8 +35,8 @@ For a CPU-focused take, use `B03`; the expected alert is `ContainerCpuHigh` for 
 ## Observed timings
 
 - Fresh `up.ps1` run: about 75 seconds on this machine; image pulls are already cached.
-- Alert delivery after injection: about 40–90 seconds, depending on scenario and scrape timing.
-- Reset: about 12 seconds in the latest run, including restarting checkout/payment and waiting for Ready.
+- Alert delivery depends on the scenario and scrape timing; the latest exact-target S14 run alerted in about 25 seconds.
+- Reset: about 15–20 seconds in the latest runs, including restarting checkout/payment and waiting for Ready.
 - Expected recording flow: about 2–3 minutes, plus presenter time.
 
 ## Honest demo boundary

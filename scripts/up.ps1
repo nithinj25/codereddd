@@ -158,7 +158,25 @@ foreach ($workload in @('deployment/chaos-controller-manager', 'deployment/chaos
 $clearDemo = Invoke-RestMethod -Uri 'http://127.0.0.1:9000/demo/reset' -Method Post -TimeoutSec 5
 if ($clearDemo.status -ne 'cleared') { throw 'Could not clear the demo investigator page' }
 
+$watcherScript = Join-Path $PSScriptRoot 'watch_status.py'
+$pythonCommand = Get-Command python -ErrorAction SilentlyContinue
+if ($pythonCommand) {
+    $oldWatchers = Get-CimInstance Win32_Process | Where-Object {
+        $_.Name -match '^python(w)?\.exe$' -and $_.CommandLine -like "*$watcherScript*"
+    }
+    foreach ($oldWatcher in $oldWatchers) {
+        Stop-Process -Id $oldWatcher.ProcessId -Force -ErrorAction SilentlyContinue
+    }
+    Start-Process -FilePath $pythonCommand.Source `
+        -ArgumentList @('"' + $watcherScript + '"') `
+        -WorkingDirectory $rootDir `
+        -WindowStyle Hidden
+} else {
+    Write-Warning 'Python was not found; live Kubernetes readiness cards will stay in checking state.'
+}
+
 Write-Output "Frontend: http://localhost:8080"
 Write-Output 'Docker investigator report UI: http://localhost:9000'
+Write-Output 'Live dashboard: checking kind nodes, demo pods, telemetry, Prometheus, Alertmanager, and Chaos Mesh every 5 seconds.'
 Write-Output 'Chaos Mesh: kubectl port-forward -n chaos-mesh svc/chaos-dashboard 2333:2333'
 & $kubectlExe get nodes -o wide
